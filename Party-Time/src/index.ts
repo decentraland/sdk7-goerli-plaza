@@ -87,10 +87,18 @@ export function main() {
 
   // Function to call the API
   async function checkTime() {
-    const response = await fetch('https://worldtimeapi.org/api/timezone/etc/gmt+3') // GMT+3
+    let timeNow: Date
+    try {
+      const response = await fetch('https://worldtime.timezone.io/api/timezone/etc/gmt+3') // GMT+3
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
-    const worldtime = await response.json()
-    const timeNow = new Date(worldtime.datetime)
+      const worldtime = await response.json()
+      timeNow = new Date(worldtime.datetime)
+    } catch (error) {
+      // The next check in LoopSystem retries
+      console.log('Error getting time data', error)
+      return
+    }
 
     // Debug
     console.log('\nParty Start: ', partyStart, '\nTime now: ', timeNow, '\nParty End: ', partyEnd)

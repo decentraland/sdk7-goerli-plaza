@@ -24,7 +24,7 @@ This scene shows you:
 
   
 
-The RESTful API called is `https://worldtimeapi.org/api`, which returns a JSON file with several fields that can be read.
+The RESTful API called is `https://worldtime.timezone.io/api`, which returns a JSON file with several fields that can be read.
 
 If you want to change the streaming server you have to update the permission in scene.json
   
